@@ -25,14 +25,3 @@ O projeto segue uma arquitetura modular inspirada no padrão MVC:
 * `public/` — Arquivos estáticos (CSS, imagens e scripts)
 * `data/` e `utils/` — Dados auxiliares e funções utilitárias
 * `server.js` / `local-server.js` — Configuração do servidor (produção e local)
-
----
-
-### 💻 Como rodar localmente
-
-1. Clone o repositório:
-   `git clone https://github.com/albert-hr/justdoeat.git`
-2. Instale as dependências:
-   `npm install`
-3. Inicie o servidor local:
-   `node local-server.js`
