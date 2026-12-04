@@ -1,0 +1,28 @@
+{
+  "appId": "br.com.justdoeat.app",
+  "appName": "Just Do Eat",
+  "webDir": "www",
+  "backgroundColor": "#FAF6F0",
+  "server": {
+    "url": "https://justdoeat-kohl.vercel.app/index.html",
+    "androidScheme": "https",
+    "cleartext": false,
+    "errorPath": "offline.html"
+  },
+  "android": {
+    "backgroundColor": "#FAF6F0",
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#FAF6F0",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#FAF6F0",
+      "overlaysWebView": false
+    }
+  }
+}

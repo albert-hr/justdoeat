@@ -1,0 +1,109 @@
+/* Formulários: login, cadastro, contato, checkout, configurações */
+
+.form-container {
+    width: 100%; max-width: 480px; margin: 56px auto 0; padding: 0 20px;
+}
+.form-container form, .checkout-success {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 40px 36px 36px;
+    box-shadow: var(--shadow-s);
+}
+.form-container form > img, .checkout-success > img {
+    height: 72px; width: auto; border-radius: 0; margin: 0 0 18px;
+}
+.form-container h2, .form-container h4 {
+    font-size: 1.8rem; letter-spacing: -.035em; margin-bottom: 26px;
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label {
+    display: block; margin-bottom: 7px;
+    font-weight: 700; font-size: .85rem; color: var(--ink-soft);
+}
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 13px 15px;
+    font: 400 1rem var(--font-body); color: var(--ink);
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius-s);
+    transition: border-color .2s var(--ease), background .2s var(--ease), box-shadow .2s var(--ease);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-group select {
+    appearance: none; padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%234d453d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.500 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 15px center;
+}
+.form-group input:hover, .form-group select:hover, .form-group textarea:hover { border-color: var(--ink-mute); }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; background: var(--surface); border-color: var(--ink);
+    box-shadow: 0 0 0 4px rgba(23, 19, 15, .07);
+}
+.form-group input[aria-invalid="true"], .form-group select[aria-invalid="true"], .form-group textarea[aria-invalid="true"] {
+    border-color: var(--red); background: var(--red-tint);
+}
+.field-hint { display: block; margin-top: 6px; font-size: .8rem; color: var(--ink-mute); }
+.field-error { display: block; margin-top: 6px; font-size: .82rem; font-weight: 700; color: var(--red); }
+.field-error:empty { display: none; }
+
+.form-container button[type="submit"], .form-container .sb.btn-primary {
+    width: 100%; margin-top: 8px; padding: 15px 22px; font-size: 1rem;
+}
+.form-container p { margin: 20px 0 0; text-align: center; font-size: .92rem; color: var(--ink-soft); }
+.form-container p a, .form-links a { color: var(--ink); font-weight: 700; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.form-container p a:hover, .form-links a:hover { color: var(--red); }
+.form-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 22px; font-size: .9rem; }
+
+.error-message { color: var(--red); font-weight: 700; }
+.success-message { color: var(--ok); font-weight: 700; }
+
+/* Cadastro */
+.form-container .form-lead { margin: -14px 0 24px; text-align: left; color: var(--ink-mute); }
+.segmented {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 0 22px; padding: 4px;
+    border: 0; background: var(--paper-deep); border-radius: 999px;
+}
+.segmented label { margin: 0; cursor: pointer; }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented span {
+    display: block; padding: 10px 12px; text-align: center; border-radius: 999px;
+    font-weight: 700; font-size: .9rem; color: var(--ink-soft);
+    transition: background .2s var(--ease), color .2s var(--ease), box-shadow .2s var(--ease);
+}
+.segmented input:checked + span { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(23, 19, 15, .12); }
+.segmented input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+.field-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+.form-container .form-note { margin: -4px 0 20px; text-align: left; font-size: .85rem; color: var(--ink-mute); }
+.password-field { position: relative; }
+.password-field input { padding-right: 84px; }
+.password-toggle {
+    position: absolute; top: 50%; right: 8px; transform: translateY(-50%);
+    padding: 6px 10px; border: 0; background: transparent; cursor: pointer;
+    font: 700 .8rem var(--font-body); color: var(--ink-soft); border-radius: 999px;
+}
+.password-toggle:hover { color: var(--ink); background: var(--paper-deep); }
+@media (max-width: 520px) { .field-row { grid-template-columns: 1fr; gap: 0; } }
+
+/* Pagamento */
+.payment-option {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 10px; padding: 16px 18px;
+    background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--radius-m);
+    font-weight: 700; cursor: pointer;
+    transition: border-color .2s var(--ease), background .2s var(--ease);
+}
+.payment-option:hover { border-color: var(--ink-mute); }
+.payment-option:has(input:checked) { border-color: var(--ink); background: var(--surface); }
+.payment-option input { width: 18px; height: 18px; accent-color: var(--red); margin: 0; }
+
+/* Sucesso */
+.checkout-success { text-align: center; }
+.checkout-success > img { margin: 0 auto 18px; }
+.checkout-success h2 { margin-bottom: 18px; }
+.checkout-success p { color: var(--ink-soft); }
+.checkout-success strong { color: var(--ink); }
+.checkout-success .sb { width: 100%; margin-top: 14px; text-decoration: none; }
+
+@media (max-width: 520px) {
+    .form-container { margin-top: 28px; }
+    .form-container form, .checkout-success { padding: 30px 22px 26px; }
+}

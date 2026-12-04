@@ -1,0 +1,43 @@
+/* Carrinho */
+
+main > .page-return { max-width: 1160px; margin-left: auto; margin-right: auto; padding-left: 24px; padding-right: 24px; }
+.page-title { margin-bottom: 20px; }
+
+.cart-panel {
+    max-width: 760px; margin: 0 auto; padding: 8px 24px 0;
+}
+.cart-panel > * { max-width: 100%; }
+.cart-items { display: grid; gap: 12px; }
+.cart-panel {
+    background: transparent;
+}
+.empty-cart-message {
+    padding: 56px 24px; text-align: center; color: var(--ink-soft);
+    background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius-l);
+}
+.empty-cart-message[hidden] { display: none; }
+
+.cart-item {
+    display: flex; gap: 18px; align-items: center; padding: 14px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-m);
+}
+.item-image { flex: none; width: 84px; height: 84px; border-radius: var(--radius-s); overflow: hidden; background: var(--paper-deep); }
+.item-image img { width: 100%; height: 100%; object-fit: cover; }
+.item-price-box { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.item-price-box .label { font: 700 1.05rem var(--font-display); letter-spacing: -.01em; }
+.item-price-box small { color: var(--ink-mute); font-size: .85rem; }
+.item-price-box .value { font: 700 1.05rem var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.total-section {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    margin: 28px 0 20px; padding: 22px 4px 0; border-top: 1px solid var(--line);
+}
+.total-label { font: 700 .78rem var(--font-body); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-mute); }
+.total-value { font: 800 2rem var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+.cart-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+@media (max-width: 520px) {
+    .item-price-box { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .cart-actions .btn-cart { flex: 1 1 100%; }
+}
